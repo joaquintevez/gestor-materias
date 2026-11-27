@@ -5,11 +5,24 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConexionBD {
-    private static final String URL = "jdbc:postgresql://localhost:5432/gestor_materias";
+
+    private static final String URL = leerConfig("DB_URL", "jdbc:postgresql://localhost:5432/gestor_materias");
+    private static final String USUARIO = leerConfig("DB_USER", "postgres");
+    private static final String CONTRASENA = leerConfig("DB_PASSWORD", "postgres");
+
+    private ConexionBD() {
+        // Evita instanciar la clase utilitaria
+    }
+
+    private static String leerConfig(String clave, String valorPorDefecto) {
+        String valor = System.getenv(clave);
+        if (valor == null || valor.isBlank()) {
+            return valorPorDefecto;
+        }
+        return valor.trim();
+    }
 
     public static Connection obtenerConexion() throws SQLException {
-        String usuario = System.getenv("DB_USER");
-        String password = System.getenv("DB_PASSWORD");
-        return DriverManager.getConnection(URL, usuario, password);
+        return DriverManager.getConnection(URL, USUARIO, CONTRASENA);
     }
 }

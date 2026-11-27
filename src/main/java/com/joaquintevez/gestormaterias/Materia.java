@@ -13,8 +13,8 @@ public class Materia {
         this.cuatrimestre = cuatrimestre;
     }
 
-    //Constructor for Material without id
-     public Materia(String nombre, String  cuatrimestre) {
+    //Constructor for Materia without id
+     public Materia(String nombre, String cuatrimestre) {
         this.nombre = nombre;
         this.cuatrimestre = cuatrimestre;
     }

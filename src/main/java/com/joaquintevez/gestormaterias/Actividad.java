@@ -4,15 +4,15 @@ import java.time.LocalDate;
 
 public class Actividad {
     private int id;
-    private Materia  materia; 
-    private String titulo; 
+    private Materia materia;
+    private String titulo;
     private TipoActividad tipo;
     private LocalDate fechaEntrega;
     private EstadoActividad estado;
     private String descripcion;
 
     public Actividad(int id, Materia materia, String titulo, TipoActividad tipo, LocalDate fechaEntrega, EstadoActividad estado, String descripcion) {
-        this.id=id; 
+        this.id = id;
         this.materia = materia;
         this.titulo = titulo;
         this.tipo = tipo;
@@ -21,7 +21,7 @@ public class Actividad {
         this.descripcion = descripcion;
     }
 
-      public Actividad(Materia materia, String titulo, TipoActividad tipo, LocalDate fechaEntrega,String descripcion) {
+    public Actividad(Materia materia, String titulo, TipoActividad tipo, LocalDate fechaEntrega, String descripcion) {
         this.materia = materia;
         this.titulo = titulo;
         this.tipo = tipo;
@@ -29,7 +29,6 @@ public class Actividad {
         this.estado = EstadoActividad.PENDIENTE;
         this.descripcion = descripcion;
     }
-
 
     public int getId() {
         return id;
@@ -87,14 +86,15 @@ public class Actividad {
         this.descripcion = descripcion;
     }
 
-
     @Override
     public String toString() {
+        String nombreMateria = (materia != null) ? materia.getNombre() : "sin materia";
         String fecha = (fechaEntrega != null) ? fechaEntrega.toString() : "sin fecha";
-        return "[" + tipo + "] " + titulo + " (" + materia.getNombre() + ")"
+        return "[" + tipo + "] " + titulo + " (" + nombreMateria + ")"
                 + " - Entrega: " + fecha + " - " + estado;
     }
-
 }
+
+
 
 
